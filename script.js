@@ -859,7 +859,27 @@
   });
 
   /* ------------------------------------------------------------------------
-     13. Init Hero Particles
+     13. Theme-Adaptive Tab Favicon (Light vs Dark View Mode)
+     ------------------------------------------------------------------------ */
+  const dynamicFavicon = document.getElementById("dynamicFavicon");
+  const colorSchemeQuery = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+
+  function syncTabFavicon(isDark) {
+    if (!dynamicFavicon) return;
+    dynamicFavicon.setAttribute("href", isDark ? "logo-white.png" : "logo-removebg-preview.png");
+  }
+
+  if (colorSchemeQuery) {
+    syncTabFavicon(colorSchemeQuery.matches);
+    if (typeof colorSchemeQuery.addEventListener === "function") {
+      colorSchemeQuery.addEventListener("change", (event) => syncTabFavicon(event.matches));
+    } else if (typeof colorSchemeQuery.addListener === "function") {
+      colorSchemeQuery.addListener((event) => syncTabFavicon(event.matches));
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     14. Init Hero Particles
      ------------------------------------------------------------------------ */
   initHeroParticles();
 })();
